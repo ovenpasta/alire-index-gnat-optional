@@ -1,0 +1,24 @@
+name = "gnat_optional"
+version = "16.1.0-optional.1"
+provides = ["gnat=16.1.0"]
+description = "GNAT 16.1 with optional objects (null or T), experimental"
+maintainers = ["Aldo Nicolas Bruno <ovenpasta@pizzahack.eu>"]
+maintainers-logins = ["ovenpasta"]
+licenses = "GPL-3.0-or-later AND GPL-3.0-or-later WITH GCC-exception-3.1"
+website = "https://github.com/ovenpasta/gnat-optional-objects"
+
+auto-gpr-with = false
+
+[configuration]
+disabled = true
+
+[environment."case(os)".linux]
+PATH.prepend = "${CRATE_ROOT}/bin"
+LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib64"
+LD_LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib64"
+LD_RUN_PATH.prepend = "${CRATE_ROOT}/lib64"
+
+[origin."case(os)".linux."case(host-arch)".x86-64]
+binary = true
+url = "https://github.com/ovenpasta/gnat-optional-objects/releases/download/v16.1.0-optional.1/gnat-optional-x86_64-linux-16.1.0-optional.1.tar.gz"
+hashes = ["sha256:8a61b07800fe82ae9369291ada773bc8069eab8f120795842e3d5df6d0317f01"]
